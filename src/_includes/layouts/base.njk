@@ -89,7 +89,8 @@
 
     {% include "components/analytics.njk" %}
 </head>
-<body class="bg-white text-zinc-800 dark:text-zinc-300 selection:bg-black selection:text-white dark:bg-zinc-900 dark:selection:bg-white dark:selection:text-black transition-colors duration-300 min-h-screen grid grid-rows-[1fr_auto]">
+<body class="bg-white text-zinc-800 dark:text-zinc-300 selection:bg-black selection:text-white dark:bg-zinc-900 dark:selection:bg-white dark:selection:text-black transition-colors duration-300 min-h-screen grid grid-rows-[1fr_auto]{% if christmas !== false %} christmas{% endif %}">
+    {% if christmas !== false %}<div class="christmas-snow" aria-hidden="true">{% for i in range(0, 14) %}<span></span>{% endfor %}</div>{% endif %}
     <main class="max-w-3xl mx-auto px-6 py-12 relative w-full min-w-0">
         <!-- Header -->
         <header class="mb-12">
@@ -100,7 +101,11 @@
                             {% image "./src/assets/img/me.jpg", "Shajan Jacob", "40px", "w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300", [40, 80, 120] %}
                         </div>
                         <div>
-                            <h1 class="text-xl font-medium tracking-tight">{{ site.title }}</h1>
+                            <h1 class="text-xl font-medium tracking-tight">{{ site.title }}{% if christmas !== false %}
+                                <svg class="christmas-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2L8 8h2.5L6.5 13.5h3L5 20h14l-4.5-6.5h3L13.5 8H16L12 2z"/>
+                                    <path d="M12 20v2"/>
+                                </svg>{% endif %}</h1>
                             <p class="text-zinc-500 dark:text-zinc-400 text-sm mt-1">{{ site.description }}</p>
                         </div>
                     </a>
@@ -122,6 +127,11 @@
     </main>
 
     <footer class="max-w-3xl mx-auto px-6 pb-8 w-full text-center text-xs text-zinc-800 dark:text-zinc-200">
+        {% if christmas !== false %}<div class="christmas-greeting mb-2" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+        </div>{% endif %}
         <p id="footer-text">Made with ❤️</p>
     </footer>
 
