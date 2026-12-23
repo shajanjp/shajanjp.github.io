@@ -90,7 +90,11 @@
     {% include "components/analytics.njk" %}
 </head>
 <body class="bg-white text-zinc-800 dark:text-zinc-300 selection:bg-black selection:text-white dark:bg-zinc-900 dark:selection:bg-white dark:selection:text-black transition-colors duration-300 min-h-screen grid grid-rows-[1fr_auto]{% if christmas !== false %} christmas{% endif %}">
-    {% if christmas !== false %}<div class="christmas-snow" aria-hidden="true">{% for i in range(0, 14) %}<span></span>{% endfor %}</div>{% endif %}
+    {% if christmas !== false %}<div class="christmas-lights" aria-hidden="true">
+        <svg viewBox="0 0 1000 16" preserveAspectRatio="none"><path d="M0 2 Q125 26 250 2 Q375 26 500 2 Q625 26 750 2 Q875 26 1000 2"/></svg>
+        {% for k in range(0, 4) %}{% for j in range(0, 5) %}{% set t = (j + 0.5) / 5 %}{% set sag = 48 * t * (1 - t) %}<span style="--i: {{ k * 5 + j }}; --x: {{ ((k + t) * 25) | round(2) }}%; --y: {{ sag | round(2) }}px"></span>{% endfor %}{% endfor %}
+    </div>
+    <div class="christmas-snow" aria-hidden="true">{% for i in range(0, 14) %}<span></span>{% endfor %}</div>{% endif %}
     <main class="max-w-3xl mx-auto px-6 py-12 relative w-full min-w-0">
         <!-- Header -->
         <header class="mb-12">
