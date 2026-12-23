@@ -8,6 +8,8 @@ const imgCaption = require("./src/_plugins/img-caption");
 const md = new MarkdownIt({ html: true });
 
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addGlobalData("buildTimestamp", () => Date.now());
+
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.addPlugin(pluginRss.rssPlugin);
   eleventyConfig.addPlugin(itemEmbed);
