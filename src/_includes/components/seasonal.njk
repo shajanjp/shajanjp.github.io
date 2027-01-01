@@ -1,0 +1,44 @@
+{#
+  Seasonal themes
+  ----------------
+  Switch the active theme by changing `seasonalTheme` in src/_data/site.js
+  (or per page via `seasonalTheme` frontmatter, use "none" to disable).
+
+  To add a theme:
+  1. Add its markup below (overlay, headerIcon, footerGreeting).
+  2. Add its styles in src/assets/css/themes/<name>.css and import it in input.css.
+  3. Set seasonalTheme to "<name>".
+#}
+
+{% macro overlay(theme) %}
+{% if theme == "newyear" %}
+<div class="newyear-stars" aria-hidden="true">
+    <span style="--i: 0; --x: 8%; --y: 14%"></span>
+    <span style="--i: 1; --x: 22%; --y: 68%"></span>
+    <span style="--i: 2; --x: 37%; --y: 26%"></span>
+    <span style="--i: 3; --x: 54%; --y: 82%"></span>
+    <span style="--i: 4; --x: 68%; --y: 18%"></span>
+    <span style="--i: 5; --x: 79%; --y: 56%"></span>
+    <span style="--i: 6; --x: 91%; --y: 34%"></span>
+    <span style="--i: 7; --x: 45%; --y: 48%"></span>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro headerIcon(theme) %}
+{% if theme == "newyear" %}
+<svg class="newyear-sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/>
+</svg>
+{% endif %}
+{% endmacro %}
+
+{% macro footerGreeting(theme) %}
+{% if theme == "newyear" %}
+<div class="newyear-greeting" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+    <span>Happy New Year</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+</div>
+{% endif %}
+{% endmacro %}

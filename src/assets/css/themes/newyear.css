@@ -1,0 +1,85 @@
+/* New Year seasonal theme. Activate with seasonalTheme: "newyear" in src/_data/site.js. */
+
+/* Sparse twinkling starfield */
+
+.newyear-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.newyear-stars span {
+    position: absolute;
+    top: var(--y, 20%);
+    left: var(--x, 50%);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #d97706;
+    box-shadow: 0 0 6px #f59e0b;
+    opacity: 0.5;
+    animation: newyear-twinkle 4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.7s);
+}
+
+.dark .newyear-stars span {
+    background: #fbbf24;
+    box-shadow: 0 0 6px #fbbf24;
+}
+
+@keyframes newyear-twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.8; transform: scale(1); }
+}
+
+/* Small sparkle next to the site title */
+
+.newyear-sparkle {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    color: #d97706;
+    animation: newyear-sparkle 3.2s ease-in-out infinite;
+}
+
+.dark .newyear-sparkle {
+    color: #fbbf24;
+}
+
+@keyframes newyear-sparkle {
+    0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.75; }
+    50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+
+.newyear-greeting {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+    color: #d97706;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.dark .newyear-greeting {
+    color: #fbbf24;
+}
+
+.newyear-greeting svg {
+    width: 0.7rem;
+    height: 0.7rem;
+    animation: newyear-sparkle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .newyear-sparkle,
+    .newyear-greeting svg,
+    .newyear-stars span {
+        animation: none;
+    }
+}
